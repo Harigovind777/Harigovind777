@@ -7,7 +7,7 @@ import pytest
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 
 
-@pytest.mark.parametrize("name", ["header.svg"])
+@pytest.mark.parametrize("name", ["header.svg", "stack.svg"])
 def test_the_image_stands_alone(name):
     s = (ASSETS / name).read_text()
     ET.fromstring(s)

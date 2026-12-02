@@ -1,86 +1,46 @@
-![Harigovind R — physics-informed ML for bone tissue engineering](assets/banner.jpg)
+<a href="https://harigovind777.github.io"><img src="assets/header.svg" width="100%" alt="Harigovind R. Web developer and machine learning, Trivandrum, Kerala; B.Tech AI &amp; ML, class of 2027. An ID badge swings on a red lanyard beside the name."></a>
 
-<p align="center">
-  <b>B.Tech in AI &amp; ML, class of 2027</b> · Chinmaya Vishwa Vidyapeeth<br>
-  Trivandrum, Kerala<br>
-  I like problems where the model has to survive contact with real data —<br>
-  right now that means physics-informed ML for bone tissue engineering.
-</p>
+I build web systems, and models I try hard to break before anyone else gets the chance. B.Tech in AI &amp; ML at Chinmaya Vishwa Vidyapeeth, class of 2027, based in Trivandrum, Kerala. Open to internships in web development and applied machine learning.
 
-<p align="center">
-  <sub>◆ &nbsp;currently: voxel FEM sweeps, co-kriging, and trying hard to prove my own model wrong&nbsp; ◆</sub><br>
-  <a href="https://harigovind777.github.io"><b>harigovind777.github.io</b></a>
-</p>
+**[Portfolio](https://harigovind777.github.io)** &nbsp;·&nbsp; **[LinkedIn](https://www.linkedin.com/in/hari-govind-436230294/)** &nbsp;·&nbsp; **[Email](mailto:hmk94302@gmail.com)**
 
----
+## Bone scaffold lab
 
-## 技 &nbsp;·&nbsp; The stack
+*Thesis · prediction and inverse design*
 
-<div align="center">
-  <img src="assets/skills.svg" width="840" alt="Skill constellation: 15 skills, each linked to the projects and internships that use it. JavaScript, HTML/CSS and Python are the most connected.">
-</div>
+Predicts how 3D-printed biopolymer bone scaffolds behave, both how strong they are and how they break down in the body, then runs the model backwards to propose a scaffold worth printing. No public dataset covered both, so I built one: my own finite-element simulations, fused with measurements collected from published papers.
 
-<p align="center">
-  <sub>Not a badge wall — a graph. Every skill is one link from the work that proves it.</sub>
-</p>
+| **1,864** | **18** | **63** | **R² 0.829** |
+|:--|:--|:--|:--|
+| simulated specimens | scaffold architectures | measured results from 12 papers | fusing cheap simulations with only four high-fidelity runs (0.269 without them) |
 
-<p align="center">
-  <sub>also — finite element methods · Gaussian processes · multi-fidelity fusion · leakage-aware validation · Git · HTML/CSS</sub>
-</p>
+The finding I trust most is a correction. Random cross-validation scored the simulations at R² 0.977; holding out whole architectures dropped it to 0.548. On published printability data, random splits claimed 0.747 accuracy, but grouped by publication it fell to 0.593, against a 0.555 majority-class baseline. The project reports the grouped numbers.
 
----
+`Python` `NumPy` `SciPy` `scikit-learn` `Voxel FEM` `Co-kriging` `WebGL`
 
-## 研究 &nbsp;·&nbsp; Featured — Bone Scaffold Property Prediction & Inverse Design
+Private: it's my thesis. Happy to walk through the code and the results.
 
-Predicting the mechanical and degradation behaviour of biopolymer bone scaffolds from
-composition, process and architecture — then running that model **backwards** to propose a
-scaffold worth printing.
+## Other work
 
-A voxel FEM sweep over **747 geometries across 10 architectures**, fused with scarce real
-data by multi-fidelity co-kriging, wrapped in a constrained inverse-design search.
+| Project | What it is | Built with |
+|:--|:--|:--|
+| [**WildID**](https://github.com/Sym-jay/WildID) | Team project with the Zoological Survey of India. Identifies CITES-protected marine species from a photo with three PyTorch classifiers, and falls back to an on-device model when the network drops. | Flutter, PyTorch, Flask |
+| [**Pictalog**](https://github.com/Harigovind777/pictalog) | In progress. Turns any product list (a spreadsheet, a PDF, a photo of a printed price list) into a shareable catalog with a realistic photo of every product, made by a local image model. | FastAPI, React, TypeScript, Ollama |
+| [**GlassLock**](https://github.com/Harigovind777/glasslock) | Locks a Mac from an iPhone without stopping what's running: the screen turns to frosted glass until Touch ID or the password. | Swift, macOS, Shortcuts |
+| [**Agent-ready task API**](https://github.com/Harigovind777/Agent-Api-Task) | An Express task API that AI agents can drive as well as people: a manifest for tool discovery and an instruction endpoint, alongside REST, filtering, comments and stats. | Node.js, Express |
+| [**Medlab Enterprises**](https://github.com/Harigovind777/medlab-site) | Shipped during my internship: the distributor website for the AOSYS line, without a framework, so it stays fast on the phones its customers use. | HTML, CSS, JavaScript |
+| **Panchayath voter lookup** | Fast search over residents and booth-level voter counts for Pallichal Panchayat, on real administrative data. Private. | TypeScript, Next.js |
+| **AI resume analyzer** | Reads a CV in the browser and returns a score and concrete suggestions for a job, with no backend. | JavaScript, HTML, CSS |
+| **ZSI field app** | Structured field data collection for the Zoological Survey of India's zoology department. Private. | Flutter, Dart |
 
-**What came out of it:**
+## The stack
 
-| Question | Result |
-|---|---|
-| Does random-split validation lie? | **Yes — by +0.242.** Random 5-fold claims 0.826 accuracy; grouping by publication gives 0.584, barely past the 0.555 majority-class baseline. |
-| Does the ML surrogate beat the physics? | **No.** Leave-one-architecture-out: the Gibson–Ashby law scores R² = **0.733**, the learned surrogate **0.555**. So the physics ships and the surrogate doesn't. |
-| Is multi-fidelity fusion worth the trouble? | **Yes.** With 4 trusted datapoints the fused model reaches R² = 0.678 — those same 4 points alone give **−0.830**, an unusable model. |
-| How many candidate designs actually survive? | **266 of 725.** The rest fail connectivity, pore size, strut printability or porosity. |
+<img src="assets/stack.svg" width="100%" alt="Skills, sized by how many of the projects above use them. Most used: HTML/CSS, JavaScript and Python, four each.">
 
-Three ideas the whole thing rests on: validation is **grouped, never random**; a feature is
-either a design variable or a solved one, and that split is enforced in code rather than by
-convention; and clinical constraints are **filters, not weights** — a good stiffness score
-should never be able to buy off a fatal geometry.
+Bigger names are used in more of the work above. Also: finite element methods, Gaussian processes, multi-fidelity fusion, leakage-aware validation, REST API design.
 
-`Python` · `NumPy` · `SciPy` · `scikit-learn` · voxel FEM · co-kriging · a dependency-free web UI
+## Reach me
 
-> 🔒 Private repository — this is my thesis work. Happy to walk through the code or the
-> results, just reach out.
+**[Portfolio](https://harigovind777.github.io)** &nbsp;·&nbsp; **[LinkedIn](https://www.linkedin.com/in/hari-govind-436230294/)** &nbsp;·&nbsp; **[Email](mailto:hmk94302@gmail.com)**
 
----
-
-## 作品 &nbsp;·&nbsp; Other projects
-
-| Project | What it is | Stack |
-|---|---|---|
-| [**WildID**](https://github.com/Sym-jay/WildID) | Flutter app identifying 66 CITES-protected marine species — three-model PyTorch ensemble, offline fallback. Team project with the Zoological Survey of India | Flutter, PyTorch, Flask |
-| [**Agent-Api-Task**](https://github.com/Harigovind777/Agent-Api-Task) | Express task API with agent-ready endpoints, filtering, stats, comments and validation | JavaScript, Express |
-| **AI Resume Analyzer** | Browser-based resume analyzer returning structured job-match feedback rather than a keyword count | JavaScript, HTML, CSS |
-| [**medlab-site**](https://github.com/Harigovind777/medlab-site) | Distributor website for Medlab Enterprises (AOSYS) | HTML, CSS |
-| **zsi_app** 🔒 | Flutter app for the Zoological Survey of India — data collection for the zoology department | Dart, Flutter |
-| **Website** 🔒 | Voter lookup for Pallichal Panchayat — resident and booth-level counts | TypeScript |
-
----
-
-## 連絡 &nbsp;·&nbsp; Reach me
-
-<div align="center">
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-1c1140?style=for-the-badge&logo=github&logoColor=F5B96A)](https://harigovind777.github.io)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/hari-govind-436230294/)
-[![Email](https://img.shields.io/badge/Email-C42E26?style=for-the-badge&logo=gmail&logoColor=white)](mailto:hmk94302@gmail.com)
-
-<sub>Open to research collaborations and internships in ML for materials, biomechanics, or scientific computing.</sub>
-
-</div>
+Open to internships in web development and applied machine learning.
